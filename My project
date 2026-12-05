@@ -55,6 +55,9 @@ recipes = [
             {"name": "scallions", "grams": 70},
             {"name": "meat", "grams": 150},
             {"name": "dry noodle", "grams": 100}]}]
+        {"name": "Gulash", "servings":1,"ingredients":[
+            {"name": "salt", "grams": 3},
+            {"name"}]}
 
 
 def find_recipe(name):

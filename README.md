@@ -1,2 +1,3 @@
-#This file is a beginning of programm 
-December 5th, 2026
+#This file is a practice 
+#December 5th, 2026
+#python
