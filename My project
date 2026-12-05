@@ -1,0 +1,103 @@
+recipes = [
+
+        {"name": "Tsuivan",
+        "servings": 1,
+        "ingredients": [
+            {"name": "salt", "grams": 3},
+            {"name": "pepper", "grams": 2},
+            {"name": "soy sauce", "grams": 15},
+            {"name": "bellpepper", "grams": 100},
+            {"name": "carrot", "grams": 80},
+            {"name": "onion", "grams": 70},
+            {"name": "meat", "grams": 250},
+            {"name": "cooked noodle", "grams": 200}]},
+
+        {"name": "Buuz",
+        "servings": 1,
+        "ingredients": [
+            {"name": "salt", "grams": 6},
+            {"name": "pepper", "grams": 5},
+            {"name": "onion", "grams": 100},
+            {"name": "meat", "grams": 600},
+            {"name": "flour", "grams": 500}]},
+
+        {"name": "Khuushuur",
+        "servings": 1,
+        "ingredients": [
+            {"name": "salt", "grams": 4},
+            {"name": "pepper", "grams": 3},
+            {"name": "soy sauce", "grams": 15},
+            {"name": "cumin", "grams": 5},
+            {"name": "onion", "grams": 70},
+            {"name": "meat", "grams": 600},
+            {"name": "flour", "grams": 300}]},
+
+        {"name": "Budaatai huurga",
+        "servings": 1,
+        "ingredients": [
+            {"name": "salt", "grams": 3},
+            {"name": "pepper", "grams": 2},
+            {"name": "soy sauce", "grams": 15},
+            {"name": "bellpepper", "grams": 100},
+            {"name": "carrot", "grams": 80},
+            {"name": "onion", "grams": 70},
+            {"name": "meat", "grams": 250},
+            {"name": "rice", "grams": 150}]},
+
+        {"name": "Guriltai shul",
+        "servings": 1,
+        "ingredients": [
+            {"name": "salt", "grams": 4},
+            {"name": "pepper", "grams": 3},
+            {"name": "garlic", "grams": 5},
+            {"name": "ginger", "grams": 5},
+            {"name": "beef broth", "grams": 400},
+            {"name": "scallions", "grams": 70},
+            {"name": "meat", "grams": 150},
+            {"name": "dry noodle", "grams": 100}]}]
+
+
+def find_recipe(name):
+    name = name.strip().lower()
+
+    for recipe in recipes:
+        if recipe["name"].lower() == name:
+            return recipe
+
+    return None
+
+
+def show_recipe(recipe, servings_to_make):
+    scale = servings_to_make / recipe["servings"]
+
+    print("\nRecipe:", recipe["name"])
+    print("Servings:", servings_to_make)
+
+    if not recipe["ingredients"]:
+        print("You haven't added ingredients for this recipe yet.")
+        return
+
+    print("Ingredients:")
+    for ingredient in recipe["ingredients"]:
+        scaled_grams = ingredient["grams"] * scale
+        print("-", ingredient["name"], round(scaled_grams), "g")
+
+
+while True:
+    print("\nAvailable recipes (type q to exit):")
+    for recipe in recipes:
+        print("-", recipe["name"])
+
+    recipe_name = input("Type a recipe name, or q to quit: ").strip()
+
+    if recipe_name.lower() == "q":
+        print("Goodbye!")
+        break
+
+    selected_recipe = find_recipe(recipe_name)
+
+    if selected_recipe is None:
+        print("Recipe not found. Try again.")
+    else:
+        servings_to_make = int(input("How many servings? "))
+        show_recipe(selected_recipe, servings_to_make)
